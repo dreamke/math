@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📐 四年级数学小达人</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#6366F1;--primary-dark:#4F46E5;--primary-light:#A5B4FC;--secondary:#F59E0B;--success:#10B981;--danger:#EF4444;--bg:#F0F4FF;--card:#FFFFFF;--text:#1E293B;--text-light:#64748B;--shadow:0 2px 8px rgba(99,102,241,.12);--shadow-lg:0 12px 32px rgba(99,102,241,.18);--radius:16px;--radius-sm:10px}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        .navbar{background:rgba(255,255,255,.92);backdrop-filter:blur(20px);padding:.75rem 1.5rem;position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(99,102,241,.08)}
+        .nav-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-size:1.35rem;font-weight:900;color:var(--primary-dark);display:flex;align-items:center;gap:6px;cursor:pointer}
+        .nav-tabs{display:flex;gap:4px;background:#EEF2FF;border-radius:12px;padding:4px}
+        .tab-btn{padding:7px 18px;border:none;background:transparent;border-radius:9px;color:var(--text-light);font-size:.92rem;font-weight:500;cursor:pointer;transition:all .25s}
+        .tab-btn.active,.tab-btn:hover{background:white;color:var(--primary-dark);box-shadow:0 2px 8px rgba(79,70,229,.15)}
+        .main{max-width:1100px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+        .page{display:none;animation:fadeIn .35s ease}.page.active{display:block}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .hero{text-align:center;padding:2.5rem 2rem;background:linear-gradient(135deg,#6366F1,#8B5CF6,#A78BFA);border-radius:24px;color:white;margin-bottom:1.75rem;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;background:rgba(255,255,255,.08);border-radius:50%}
+        .hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:300px;height:300px;background:rgba(255,255,255,.06);border-radius:50%}
+        .hero h1{font-size:2.2rem;font-weight:900;margin-bottom:.5rem;position:relative;z-index:1}
+        .hero p{font-size:1.08rem;opacity:.92;position:relative;z-index:1}
+        .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+        .stat-card{background:var(--card);border-radius:var(--radius-sm);padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow)}
+        .stat-num{font-size:2rem;font-weight:900;line-height:1.2}.stat-label{font-size:.82rem;color:var(--text-light);margin-top:2px}
+        .c1{color:#6366F1}.c2{color:#F59E0B}.c3{color:#10B981}.c4{color:#EC4899}
+        .section-header{font-size:1.25rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+        .chapters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
+        .chapter-card{background:var(--card);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);cursor:pointer;transition:all .3s;border:2px solid transparent}
+        .chapter-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--primary-light)}
+        .chapter-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.85rem}
+        .chap-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+        .chap-badge{background:#FEF3C7;color:#D97706;padding:3px 10px;border-radius:20px;font-size:.76rem;font-weight:600}
+        .chap-badge.done{background:#D1FAE5;color:#059669}
+        .chap-title{font-size:1.08rem;font-weight:700;margin-bottom:.35rem}
+        .chap-desc{color:var(--text-light);font-size:.86rem;line-height:1.55;margin-bottom:1rem}
+        .progress-bar{height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden;margin-top:.5rem}
+        .progress-fill{height:100%;background:linear-gradient(90deg,#6366F1,#A78BFA);border-radius:4px;transition:width .5s}
+        .progress-label{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-light);margin-bottom:4px}
+        .chap-btns{display:flex;gap:8px;margin-top:1rem}
+        .btn{flex:1;padding:9px 14px;border:none;border-radius:10px;font-size:.87rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .2s}
+        .btn-primary{background:linear-gradient(135deg,#6366F1,#8B5CF6);color:white}.btn-primary:hover{opacity:.9}
+        .btn-outline{background:#EEF2FF;color:var(--primary-dark)}.btn-outline:hover{background:#E0E7FF}
+        .detail-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+        .back-arrow{width:40px;height:40px;border-radius:10px;border:none;background:white;box-shadow:var(--shadow);cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .back-arrow:hover{background:var(--primary);color:white}
+        .detail-title-area h2{font-size:1.35rem;font-weight:800}.detail-title-area p{font-size:.88rem;color:var(--text-light)}
+
+        /* Flashcards */
+        .flashcard-container{perspective:1200px;max-width:650px;margin:0 auto}
+        .flashcard{width:100%;min-height:340px;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);cursor:pointer}
+        .flashcard.flipped{transform:rotateY(180deg)}
+        .fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);padding:2.5rem 2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--shadow-lg)}
+        .fc-front{background:linear-gradient(145deg,#6366F1,#8B5CF6);color:white}
+        .fc-back{background:linear-gradient(145deg,#FFF,#F8FAFC);color:var(--text);transform:rotateY(180deg);border:2px solid #E2E8F0}
+        .fc-label{font-size:.82rem;opacity:.8;margin-bottom:1rem;letter-spacing:2px;text-transform:uppercase}
+        .fc-front .fc-label{color:rgba(255,255,255,.8)}
+        .fc-title{font-size:1.4rem;font-weight:800;line-height:1.5}
+        .fc-hint{margin-top:1.5rem;font-size:.84rem;opacity:.7}
+        .fc-back .fc-title{font-size:1.15rem;color:var(--text);line-height:1.75;font-weight:500}
+        .fc-nav{display:flex;justify-content:center;gap:1rem;margin-top:2rem}
+        .fc-dot{width:10px;height:10px;border-radius:50%;background:#CBD5E1;cursor:pointer;transition:all .2s}
+        .fc-dot.active{background:var(--primary);transform:scale(1.3)}
+        .mt-2{margin-top:1.5rem}
+
+        /* Quiz */
+        .quiz-panel{max-width:700px;margin:0 auto}
+        .quiz-progress-text{display:flex;justify-content:space-between;font-size:.88rem;color:var(--text-light);margin-bottom:6px;font-weight:600}
+        .quiz-bar-bg{height:10px;background:#E2E8F0;border-radius:5px;overflow:hidden}
+        .quiz-bar-fill{height:100%;background:linear-gradient(90deg,#6366F1,#A78BFA);border-radius:5px;transition:width .4s}
+        .question-card{background:var(--card);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-lg);margin-bottom:1.5rem}
+        .q-number{display:inline-block;background:var(--primary);color:white;padding:4px 14px;border-radius:20px;font-size:.82rem;font-weight:700;margin-bottom:1rem}
+        .q-text{font-size:1.2rem;font-weight:700;line-height:1.6;margin-bottom:1.5rem}
+        .options-grid{display:flex;flex-direction:column;gap:10px}
+        .option-btn{padding:14px 18px;border:2px solid #E2E8F0;border-radius:12px;background:white;text-align:left;font-size:1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+        .option-btn:hover{border-color:var(--primary-light);background:#EEF2FF}
+        .option-btn.selected{border-color:var(--primary);background:#EEF2FF}
+        .option-btn.correct{border-color:var(--success);background:#ECFDF5}
+        .option-btn.wrong{border-color:var(--danger);background:#FEF2F2}
+        .option-letter{width:32px;height:32px;border-radius:8px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;flex-shrink:0}
+        .option-btn.correct .option-letter{background:var(--success);color:white}
+        .option-btn.wrong .option-letter{background:var(--danger);color:white}
+        .quiz-feedback{padding:1.2rem 1.5rem;border-radius:12px;margin-top:1rem;display:none;animation:fadeIn .3s}
+        .quiz-feedback.show{display:block}
+        .quiz-feedback.correct{background:#ECFDF5;color:#059669;border:1px solid #A7F3D0}
+        .quiz-feedback.wrong{background:#FEF2F2;color:#DC2626;border:1px solid #FECACA}
+        .btn-next{flex:1;padding:14px;background:linear-gradient(135deg,#6366F1,#8B5CF6);color:white;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s}
+        .btn-next:hover{transform:scale(1.02)}.btn-next:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+        /* Result */
+        .result-panel{text-align:center;max-width:520px;margin:2rem auto}
+        .result-icon{font-size:5rem;margin-bottom:1rem}
+        .result-score{font-size:4rem;font-weight:900;background:linear-gradient(135deg,#6366F1,#8B5CF6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .result-msg{font-size:1.2rem;color:var(--text-light);margin:.5rem 0 2rem}
+        .result-details{background:var(--card);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);margin-bottom:1.5rem}
+        .result-detail-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F1F5F9}
+        .result-detail-item:last-child{border:none}
+
+        /* Modal */
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center}
+        .modal-overlay.show{display:flex}
+        .modal-box{background:white;border-radius:20px;padding:2rem;max-width:420px;width:90%;box-shadow:var(--shadow-lg)}
+        .modal-title{font-size:1.25rem;font-weight:800;text-align:center;margin-bottom:1.25rem}
+        .mode-options{display:flex;flex-direction:column;gap:10px}
+        .mode-btn{padding:16px 20px;border:2px solid #E2E8F0;border-radius:14px;background:white;text-align:left;cursor:pointer;transition:all .2s;font-family:inherit;font-size:.95rem}
+        .mode-btn:hover{border-color:var(--primary);background:#EEF2FF}
+        .mode-btn strong{display:block;margin-bottom:4px}.mode-btn span{color:var(--text-light);font-size:.84rem}
+        .modal-close{margin-top:1rem;width:100%;padding:12px;border:none;background:#F1F5F9;border-radius:12px;cursor:pointer;font-weight:600}
+
+        @media(max-width:768px){.navbar{padding:.6rem 1rem}.logo{font-size:1.1rem}.nav-tabs{display:none}.main{padding:1rem .75rem 2rem}.hero{padding:2rem 1.25rem;border-radius:18px}.hero h1{font-size:1.6rem}.stats-row{grid-template-columns:repeat(2,1fr)}.chapters-grid{grid-template-columns:1fr}.flashcard{min-height:280px}.fc-face{padding:2rem 1.25rem}.question-card{padding:1.5rem}.q-text{font-size:1.05rem}}
+        /* ===== 错题本 ===== */
+        .wrongbook-item{background:var(--card);border-radius:var(--radius);padding:1.2rem;margin-bottom:10px;box-shadow:var(--shadow);border-left:4px solid var(--danger)}
+        .wrongbook-q{font-weight:700;font-size:.95rem;margin-bottom:.5rem}
+        .wrongbook-ans{color:var(--text-light);font-size:.88rem}
+        .wrongbook-ans span{color:var(--success);font-weight:600}
+        .wrongbook-ans em{color:var(--danger);text-decoration:line-through}
+        .empty-tip{text-align:center;padding:3rem;color:var(--text-light);opacity:.7}
+
+        /* ===== 成就徽章 ===== */
+        .achievement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:2rem}
+        .badge-card{background:var(--card);border-radius:14px;padding:1rem;text-align:center;box-shadow:var(--shadow);transition:all .3s;border:2px solid transparent;position:relative;overflow:hidden}
+        .badge-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+        .badge-card.locked{opacity:.45;filter:grayscale(.8)}
+        .badge-card.locked::after{content:'🔒';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:2rem;opacity:.3}
+        .badge-icon{font-size:2.4rem;margin-bottom:.4rem;display:block}
+        .badge-name{font-size:.85rem;font-weight:700;margin-bottom:2px}
+        .badge-desc{font-size:.72rem;color:var(--text-light);line-height:1.4}
+        .badge-date{font-size:.68rem;color:var(--success);margin-top:4px;font-weight:600}
+        .badge-glow{animation:glow 2s ease-in-out infinite alternate}
+        @keyframes glow{from{box-shadow:0 0 5px rgba(99,102,241,.3)}to{box-shadow:0 0 20px rgba(99,102,241,.6)}}
+
+        /* ===== 计时器 ===== */
+        .timer-bar{display:flex;align-items:center;gap:12px;background:white;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:1rem}
+        .timer-icon{font-size:1.5rem}
+        .timer-text{font-size:1.3rem;font-weight:900;color:var(--primary-dark);font-variant-numeric:tabular-nums;min-width:80px}
+        .timer-progress-bg{flex:1;height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden}
+        .timer-progress-fill{height:100%;background:linear-gradient(90deg,#10B981,#F59E0B,#EF4444);border-radius:4px;transition:width 1s linear}
+        .timer-danger .timer-text{color:var(--danger);animation:pulse .5s ease infinite alternate}
+        @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+
+        /* ===== 连击动画 ===== */
+        .streak-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:3rem;font-weight:900;z-index:3000;pointer-events:none;animation:streakPop .8s ease forwards}
+        @keyframes streakPop{0%{transform:translate(-50%,-50%) scale(0);opacity:1}50%{transform:translate(-50%,-50%) scale(1.3)}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+        /* ===== 音效开关 ===== */
+        .sound-toggle{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--shadow-lg);border:none;font-size:1.25rem;cursor:pointer;z-index:500;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .sound-toggle:hover{transform:scale(1.1)}
+
+        @media(max-width:480px){.stats-row{grid-template-columns:repeat(2,1fr);gap:.6rem}.stat-num{font-size:1.6rem}.achievement-grid{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">📐 四年级数学小达人</div>
+    <div class="nav-tabs">
+        <button class="tab-btn active" data-page="home">🏠 首页</button>
+        <button class="tab-btn" data-page="review">📚 复习</button>
+        <button class="tab-btn" data-page="quiz">🎯 测练</button>
+        <button class="tab-btn" data-page="wrongbook">📒 错题</button>
+        <button class="tab-btn" data-page="progress">📊 进度</button>
+    </div>
+</div></nav>
+
+<div class="main">
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+    <div class="hero"><h1>🎓 四年级下册数学</h1><p>掌握每一个知识点，成为数学小达人！</p></div>
+    <div class="stats-row">
+        <div class="stat-card"><div class="stat-num c1" id="stat-chapters">7</div><div class="stat-label">📖 学习单元</div></div>
+        <div class="stat-card"><div class="stat-num c2" id="stat-points">0</div><div class="stat-label">✅ 已学知识点</div></div>
+        <div class="stat-card"><div class="stat-num c3" id="stat-quizzes">0</div><div class="stat-label">🎯 完成测验</div></div>
+        <div class="stat-card"><div class="stat-num c4" id="stat-rate">0%</div><div class="stat-label">⭐ 正确率</div></div>
+    </div>
+    <h2 class="section-header">📚 课程内容</h2>
+    <div class="chapters-grid" id="chapters-grid"></div>
+</div>
+
+<!-- REVIEW -->
+<div id="page-review" class="page">
+    <div class="detail-header">
+        <button class="back-arrow" onclick="showPage('home')">←</button>
+        <div class="detail-title-area"><h2>📖 知识复习</h2><p>选择一个单元开始闪卡学习</p></div>
+    </div>
+    <div class="chapters-grid" id="review-chapters"></div>
+
+    <div id="flashcard-area" style="display:none">
+        <div class="detail-header">
+            <button class="back-arrow" onclick="exitFlashcards()">←</button>
+            <div class="detail-title-area"><h2 id="fc-chapter-name"></h2><p id="fc-counter"></p></div>
+        </div>
+        <div class="flashcard-container">
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                <div class="fc-face fc-front"><div class="fc-label">知识点</div><div class="fc-title" id="fc-front-text"></div><div class="fc-hint">👆 点击卡片翻转</div></div>
+                <div class="fc-face fc-back"><div class="fc-label">详细解析</div><div class="fc-title" id="fc-back-text"></div><div class="fc-hint">👆 点击翻回正面</div></div>
+            </div>
+        </div>
+        <div class="fc-nav" id="fc-dots"></div>
+        <div class="fc-nav mt-2">
+            <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一张</button>
+            <button class="btn btn-primary" onclick="nextCard()">下一张 ➡️</button>
+        </div>
+    </div>
+</div>
+
+<!-- QUIZ -->
+<div id="page-quiz" class="page">
+    <div class="detail-header">
+        <button class="back-arrow" onclick="showPage('home')">←</button>
+        <div class="detail-title-area"><h2>🎯 趣味测练</h2><p>检验你的学习成果</p></div>
+    </div>
+    <div id="quiz-select"><div class="chapters-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))" id="quiz-mode-cards"></div></div>
+
+    <div id="quiz-panel" style="display:none">
+        <div class="quiz-panel">
+            <div class="quiz-progress-text"><span>题目进度</span><span id="quiz-progress-text">1 / 10</span></div>
+            <div class="quiz-bar-bg"><div class="quiz-bar-fill" id="quiz-progress-bar" style="width:10%"></div></div>
+            <div class="question-card">
+                <span class="q-number" id="q-number">第 1 题</span>
+                <div class="q-text" id="q-text"></div>
+                <div class="options-grid" id="options-grid"></div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+            <div style="margin-top:1.5rem"><button class="btn-next" id="btn-next-q" disabled onclick="nextQuestion()">下一题 ➡️</button></div>
+        </div>
+    </div>
+
+    <div id="quiz-result" style="display:none">
+        <div class="result-panel">
+            <div class="result-icon" id="result-icon">🎉</div>
+            <div class="result-score" id="result-score"></div>
+            <div class="result-msg" id="result-msg"></div>
+            <div class="result-details">
+                <div class="result-detail-item"><span>总题数</span><strong id="res-total"></strong></div>
+                <div class="result-detail-item"><span>答对</span><strong style="color:#10B981" id="res-correct"></strong></div>
+                <div class="result-detail-item"><span>答错</span><strong style="color:#EF4444" id="res-wrong"></strong></div>
+                <div class="result-detail-item"><span>正确率</span><strong id="res-rate"></strong></div>
+            </div>
+            <div style="display:flex;gap:10px">
+                <button class="btn btn-outline" onclick="retryQuiz()" style="flex:1;padding:14px">🔄 再来一次</button>
+                <button class="btn btn-primary" onclick="showPage('home')" style="flex:1;padding:14px">🏠 返回首页</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PROGRESS -->
+<div id="page-progress" class="page">
+    <div class="detail-header"><div class="detail-title-area"><h2>📊 学习进度 & 🏅 成就</h2><p>你的学习成长轨迹</p></div></div>
+    <div id="progress-content"></div>
+</div>
+
+<!-- WRONG BOOK -->
+<div id="page-wrongbook" class="page">
+    <div class="detail-header">
+        <button class="back-arrow" onclick="showPage('home')">←</button>
+        <div class="detail-title-area"><h2>📒 错题本</h2><p id="wrong-count-tip">收集你答错的题目，针对性复习</p></div>
+    </div>
+    <div style="margin-bottom:1rem;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-outline" onclick="clearWrongBook()">🗑️ 清空错题</button>
+        <button class="btn btn-primary" onclick="retryWrongQuiz()">🔄 重做错题</button>
+    </div>
+    <div id="wrongbook-content"></div>
+</div>
+
+</div>
+
+<!-- 音效开关 -->
+<button class="sound-toggle" id="sound-btn" onclick="toggleSound()" title="🔊 开启/关闭音效">🔊</button>
+
+<div class="modal-overlay" id="modal-overlay">
+<div class="modal-box"><div class="modal-title" id="modal-title">选择方式</div><div class="mode-options" id="modal-options"></div><button class="modal-close" onclick="closeModal()">取消</button></div>
+</div>
+
+<script>
+// ==================== 数据：7个完整单元 ====================
+const CHAPTERS = [
+{
+    id:1,icon:'➕',color:'#6366F1',bgColor:'#EEF2FF',
+    title:'第一单元 四则运算',
+    desc:'掌握加、减、乘、除四则运算的顺序和方法',
+    knowledge:[
+        {tag:'concept',label:'概念',title:'什么是四则运算',content:'加法、减法、乘法和除法统称为四则运算。在算式中只有加减或只有乘除时，从左往右依次计算；既有加减又有乘除时，先算乘除后算加减；有括号时，先算括号里面的。'},
+        {tag:'formula',label:'公式',title:'运算优先级口诀',content:'【一级运算】加法和减法\n【二级运算】乘法和除法\n计算顺序：① 有括号先算括号内 ② 先乘除后加减 ③ 同级运算从左到右'},
+        {tag:'keypoint',label:'考点',title:'含括号的混合运算',content:'例：150 + (320 - 180) ÷ 7\n第一步：算括号内 320-180=140\n第二步：算除法 140÷7=20\n第三步：算加法 150+20=170\n注意：括号能改变运算顺序！'},
+        {tag:'keypoint',label:'考点',title:'0 在运算中的特殊性质',content:'• 任何数加0等于原数：a+0=a\n• 任何数减0等于原数：a-0=a\n• 0不能做除数！\n• 0除以任何非0数得0：0÷a=0\n• 任何数乘0得0：a×0=0'},
+        {tag:'formula',label:'公式',title:'关于1的运算规律',content:'• 任何数乘1等于原数：a×1=a\n• 任何数除以1等于原数：a÷1=a\n• 两个相同的数相除得1：a÷a=1（a≠0）'},
+    ],
+    quizzes:[
+        {q:'计算：23 + 17 × 4 = ?',options:['160','100','147','120'],answer:1},
+        {q:'计算：(56 + 24) ÷ 8 = ?',options:['10','8','20','16'],answer:0},
+        {q:'下面哪个算式的结果是 0？',options:['12 + 0','12 × 0','12 ÷ 1','12 - 1'],answer:1},
+        {q:'360 ÷ (15 - 3) = ?',options:['30','24','36','28'],answer:0},
+        {q:'下列运算顺序正确的是？',options:['先加后乘','有括号先算括号','先减后除','从右到左'],answer:1},
+        {q:'125 × 8 - 250 = ?',options:['750','1000','850','900'],answer:0},
+        {q:'0 除以 37 等于多少？',options:['37','1','0','无法计算'],answer:2},
+        {q:'(72 + 48) ÷ 6 × 3 = ?',options:['60','72','54','66'],answer:0},
+    ]
+},{
+    id:2,icon:'👀',color:'#F59E0B',bgColor:'#FFFBEB',
+    title:'第二单元 观察物体（二）',
+    desc:'从不同方向观察立体图形，培养空间想象力',
+    knowledge:[
+        {tag:'concept',label:'概念',title:'从不同方向观察物体',content:'从不同的位置观察同一个物体，看到的形状可能不同。通常我们需要从三个方向观察：\n• 正面（前面）看\n• 左面（侧面）看\n• 上面看（俯视）'},
+        {tag:'keypoint',label:'考点',title:'如何画出三视图',content:'【正面视图】从正前方看到的形状和数量\n【左面视图】从左侧方看到的形状和数量\n【上面视图】从上方俯视看到的形状排列\n每个视图都要准确表示出看到的小正方形个数和位置。'},
+        {tag:'keypoint',label:'考点',title:'根据视图还原立体图形',content:'已知物体的三视图，可以推断出立体图形的形状。\n技巧：\n① 从俯视图确定底层的排列\n② 从正视图和侧视图确定高度\n③ 用小方块摆出验证是否正确'},
+        {tag:'concept',label:'概念',title:'观察物体时的注意事项',content:'• 观察时眼睛要与物体保持水平\n• 只记录能看到的部分（遮挡的不画）\n• 注意区分左右方向\n• 可以借助实际操作（用小方块摆一摆）来帮助理解'},
+    ],
+    quizzes:[
+        {q:'从正面看一个由4个小正方体组成的图形，最多能看到几个正方形？',options:['4个','3个','2个','5个'],answer:0},
+        {q:'从上面观察一个物体，看到的是哪种图？',options:['主视图','俯视图','左视图','仰视图'],answer:1},
+        {q:'一个物体从正面看是3个正方形，从侧面看是2个正方形，最少需要几个小正方体？',options:['3个','4个','5个','6个'],answer:1},
+        {q:'观察同一物体时，为什么从不同位置看到的形状可能不同？',options:['光线不同','视角不同','物体变形了','距离远近不同'],answer:1},
+        {q:'从上面看一个"L"形摆放的小正方体组合，应该是什么形状？',options:['一条直线','L形','正方形','三角形'],answer:1},
+    ]
+},{
+    id:3,icon:'🔢',color:'#10B981',bgColor:'#ECFDF5',
+    title:'第三单元 运算定律',
+    desc:'学习加法和乘法的交换律、结合律及分配律',
+    knowledge:[
+        {tag:'formula',label:'公式',title:'加法交换律',content:'两个数相加，交换加数的位置，和不变。\n公式：a + b = b + a\n例子：25 + 75 = 75 + 25 = 100\n用途：简便计算时调整加数的顺序凑整'},
+        {tag:'formula',label:'公式',title:'加法结合律',content:'三个数相加，先把前两个数相加，或者先把后两个数相加，和不变。\n公式：(a + b) + c = a + (b + c)\n例子：(38 + 62) + 45 = 38 + (62 + 45) = 145'},
+        {tag:'formula',label:'公式',title:'乘法交换律',content:'两个数相乘，交换因数的位置，积不变。\n公式：a × b = b × a\n例子：15 × 4 = 4 × 15 = 60'},
+        {tag:'formula',label:'公式',title:'乘法结合律',content:'三个数相乘，先把前两个数相乘或后两个相乘，积不变。\n公式：(a × b) × c = a × (b × c)\n例：25 × 19 × 4 = 25 × 4 × 19 = 1900\n技巧：找好朋友数（如25×4=100，125×8=1000）'},
+        {tag:'formula',label:'公式',title:'乘法分配律 ⭐重点',content:'两个数的和与一个数相乘，可分别与这个数相乘再相加。\n公式：(a + b) × c = a×c + b×c\n逆运用：a×c + b×c = (a+b)×c\n例子：102×43 = (100+2)×43 = 4300+86 = 4386'},
+        {tag:'keypoint',label:'考点',title:'简便计算综合应用',content:'常见简便方法总结：\n① 凑整法：利用交换律/结合律找整十整百\n② 拆分法：接近整十的数拆成（整±几）\n③ 分配律正逆运用\n例：98×67 = (100-2)×67 = 6700-134 = 6566'},
+    ],
+    quizzes:[
+        {q:'下面哪个等式使用了加法交换律？',options:['(1+2)+3=1+(2+3)','1+2=2+1','3×2=2×3','12÷3=4'],answer:1},
+        {q:'37 + 63 + 145 的简便算法是？',options:['先算37+63','先算63+145','先算37+145','按顺序算'],answer:0},
+        {q:'25 × 19 × 4 的最简算法结果是？',options:['1900','19000','190','1950'],answer:0},
+        {q:'(40 + 8) × 25 用分配律展开等于？',options:['40+8×25','40×25+8×25','40×25+8','48×25'],answer:1},
+        {q:'99 × 86 最简便的算法是？',options:['100×86-86','99×80+99×6','99×(80+6)','以上都可以'],answer:3},
+        {q:'125 × 32 的简便计算结果是？',options:['4000','3600','3200','4500'],answer:0},
+        {q:'72 × 68 + 28 × 68 的简便结果？',options:['6800','680','68000','6080'],answer:0},
+        {q:'下面哪个不是乘法运算定律？',options:['交换律','结合律','分配律','消去律'],answer:3},
+    ]
+},{
+    id:4,icon:'📏',color:'#EC4899',bgColor:'#FCE7F3',
+    title:'第四单元 小数的意义和性质',
+    desc:'认识小数、理解小数性质、会比较和小数点移动规律',
+    knowledge:[
+        {tag:'concept',label:'概念',title:'小数的意义',content:'把单位"1"平均分成10份、100份、1000份……得到的十分之几、百分之几、千分之几……可以用小数表示。\n• 一位小数表示十分之几\n• 两位小数表示百分之几\n• 三位小数表示千分之几\n例：0.3 = 3/10, 0.25 = 25/100'},
+        {tag:'keypoint',label:'考点',title:'小数的性质 ⭐',content:'小数的末尾添上"0"或去掉"0"，小数的大小不变。\n例如：0.5 = 0.50 = 0.500\n⚠️ 注意：只能是末尾的0，中间的0不能去掉！'},
+        {tag:'keypoint',label:'考点',title:'小数大小比较',content:'比较方法：\n① 先比整数部分，整数大的就大\n② 整数相同，比十分位\n③ 十分位相同，比百分位\n④ 以此类推……\n例：3.54 > 3.5 （因为4>0）'},
+        {tag:'formula',label:'公式',title:'小数点移动引起大小变化',content:'【向右移动】移1位→扩大10倍 移2位→扩大100倍 移3位→扩大1000倍\n【向左移动】移1位→缩小为1/10 移2位→缩小为1/100\n口诀："右大左小，移几位就是10的几次方"'},
+        {tag:'keypoint',label:'考点',title:'单位换算中的小数',content:'常用长度单位：1米=10分米=100厘米=1000毫米\n常用质量单位：1千克=1000克\n• 大→小：乘进率（小数点右移）\n• 小→大：除以进率（小数点左移）\n例：3.5米 = 350厘米'},
+        {tag:'concept',label:'概念',title:'近似数（四舍五入法）',content:'求一个小数的近似数可以用"四舍五入"法。\n保留整数：看十分位\n保留一位：看百分位\n保留两位：看千分位\n规则：≥5则入，<5则舍\n例：3.476≈3.48（两位），≈3.5（一位），≈3（整数）'},
+    ],
+    quizzes:[
+        {q:'0.8 里面有几个0.01？',options:['8','80','0.8','800'],answer:1},
+        {q:'和3.60相等的小数是？',options:['3.6','3.06','36.0','0.36'],answer:0},
+        {q:'比较大小：4.58 ○ 4.5',options:['>','<','=','无法判断'],answer:0},
+        {q:'把3.6的小数点向右移动两位变成多少？',options:['0.036','0.36','36','360'],answer:2},
+        {q:'把42缩小到它的1/100是多少？',options:['4.2','0.42','0.042','420'],answer:1},
+        {q:'5千米68米 = ？千米',options:['5.68','5.068','5.0068','5608'],answer:1},
+        {q:'7.956保留一位小数约等于？',options:['7.9','8.0','7.96','8'],answer:0},
+        {q:'一个数的小数点向左移动1位后是2.3，原数是？',options:['0.23','23','230','2.03'],answer:1},
+    ]
+},{
+    id:5,icon:'📐',color:'#06B6D4',bgColor:'#CFFAFE',
+    title:'第五单元 三角形',
+    desc:'认识三角形的特性、分类及内角和',
+    knowledge:[
+        {tag:'concept',label:'概念',title:'三角形的定义',content:'由三条线段首尾顺次连接围成的封闭图形叫做三角形。\n三角形有三条边、三个顶点和三个角。\n三角形具有稳定性——这是区别于四边形的重要特征！'},
+        {tag:'keypoint',label:'考点',title:'三角形的三边关系 ⭐',content:'三角形任意两边之和大于第三边，任意两边之差小于第三边。\n验证方法：取最短两边之和 > 最长边\n例：边长为3cm、4cm、5cm → 3+4=7>5 ✓ 可以组成三角形'},
+        {tag:'concept',label:'概念',title:'三角形的分类（按角分）',content:'• 锐角三角形：三个角都是锐角（<90°）\n• 直角三角形：有一个角是直角（=90°）\n• 钝角三角形：有一个角是钝角（>90°）'},
+        {tag:'concept',label:'概念',title:'三角形的分类（按边分）',content:'• 不等边三角形：三条边都不等\n• 等腰三角形：两条边相等（两底角也相等）\n• 等边三角形：三条边都相等（每个角都是60°）\n注：等边三角形是特殊的等腰三角形'},
+        {tag:'formula',label:'公式',title:'三角形的内角和',content:'任意三角形的三个内角之和都等于 180°！\n应用：已知两角求第三角\n例：∠A=60°, ∠B=50° → ∠C=180°-60°-50°=70°\n直角三角形中：两个锐角之和=90°'},
+        {tag:'keypoint',label:'考点',title:'三角形的高和底',content:'从三角形的一个顶点到对边的垂线段叫做三角形的高，这条对边叫做底。\n锐角三角形的三条高都在三角形内部\n直角三角形有两条高就是两条直角边\n钝角三角形有两条高在外部'},
+    ],
+    quizzes:[
+        {q:'三角形有（）条边，（）个角？',options:['3条边3个角','4条边4个角','3条边4个角','4条边3个角'],answer:0},
+        {q:'下列哪组线段能组成三角形？',options:['1cm,2cm,3cm','2cm,3cm,6cm','3cm,4cm,5cm','1cm,1cm,3cm'],answer:2},
+        {q:'三角形的内角和是多少度？',options:['90°','180°','270°','360°'],answer:1},
+        {q:'一个等边三角形的每个内角是？',options:['45°','60°','90°','120°'],answer:1},
+        {q:'直角三角形的两个锐角之和是？',options:['45°','90°','180°','不确定'],answer:1},
+        {q:'下面哪种图形最不容易变形？',options:['正方形','平行四边形','长方形','三角形'],answer:3},
+        {q:'一个三角形中最多有几个钝角？',options:['1个','2个','3个','0个'],answer:0},
+    ]
+},{
+    id:6,icon:'➗',color:'#8B5CF6',bgColor:'#EDE9FE',
+    title:'第六单元 小数的加法和减法',
+    desc:'掌握小数加减法的计算方法和验算',
+    knowledge:[
+        {tag:'formula',label:'公式',title:'小数加减法计算法则 ⭐',content:'【核心步骤】\n① 对齐小数点（也就是相同数位对齐）\n② 从最低位算起\n③ 按整数加减法的方法计算\n④ 结果的小数点要与横线上对齐\n⚠️ 关键：小数点对齐！不是末位对齐！'},
+        {tag:'keypoint',label:'考点',title:'小数加减法易错点',content:'常见错误：\n❌ 把末位对齐而不是小数点对齐\n❌ 忘记点上结果的小数点\n❌ 计算结果末尾的0没去（虽然数值对但不够规范）\n✅ 正确做法：先用竖式对齐小数点，再逐位计算'},
+        {tag:'keypoint',label:'考点',title:'小数加减混合运算',content:'运算顺序与整数相同：\n• 同级运算从左到右\n• 有括号先算括号\n• 可以使用运算定律简便计算\n例：5.7 + 3.2 + 4.3 = 5.7 + 4.3 + 3.2 = 10 + 3.2 = 13.2\n运用了加法交换律和结合律！'},
+        {tag:'concept',label:'概念',title:'小数加减法的验算',content:'• 加法验算：交换加数位置重算 或 用和减去其中一个加数\n• 减法验算：用差加上减数 或 用被减数减去差\n养成验算的好习惯，提高准确率！'},
+    ],
+    quizzes:[
+        {q:'计算：3.5 + 2.8 = ?',options:['5.3','6.3','6.13','5.13'],answer:1},
+        {q:'计算：7.2 - 3.5 = ?',options:['4.7','3.7','4.3','3.3'],answer:1},
+        {q:'小数加减法的关键是要对齐什么？',options:['末位','首位','小数点','数字个数'],answer:2},
+        {q:'4.56 + 3.4 的正确竖式中，4应该和谁对齐？',options:['4','5','6','3'],answer:1},
+        {q:'用简便方法：8.9 + 4.7 + 1.1 = ?',options:['14.7','13.7','15.7','14.07'],answer:0},
+        {q:'10 - 3.76 = ?',options:['6.34','7.24','6.24','7.34'],answer:2},
+        {q:'下面哪个计算是正确的？',options:['2.5+3=2.8','5-1.2=4.8','3.7+2.3=6.0','6.4-2=4.2'],answer:2},
+    ]
+},{
+    id:7,icon:'📊',color:'#F97316',bgColor:'#FFF7ED',
+    title:'第七单元 图形的运动（二）',
+    desc:'认识轴对称图形和平移现象，能在方格纸上画出对称轴和平移后的图形',
+    knowledge:[
+        {tag:'concept',label:'概念',title:'轴对称图形',content:'如果一个图形沿一条直线折叠后，直线两旁的部分能够完全重合，那么这个图形就是轴对称图形，这条直线就是它的对称轴。\n常见的轴对称图形：\n• 线段：有2条对称轴\n• 长方形：有2条对称轴\n• 正方形：有4条对称轴\n• 等腰/等边三角形：有1/3条'},
+        {tag:'keypoint',label:'考点',title:'如何画轴对称图形',content:'步骤：\n① 找到已知图形的各个关键点（顶点等）\n② 数出各关键点到对称轴的距离\n③ 在对称轴另一侧找到对应点（距离相等）\n④ 依次连接各对应点\n注意：对应点到对称轴的距离必须完全相等！'},
+        {tag:'concept',label:'概念',title:'平移的概念',content:'平移是指物体沿着直线运动，平移过程中：\n✅ 图形的形状不变\n✅ 图形的大小不变\n✅ 只改变位置\n描述平移需要说明：方向（上/下/左/右）和距离（几格）'},
+        {tag:'keypoint',label:'考点',title:'如何在方格纸上画平移后的图形',content:'步骤：\n① 确定平移的方向和格数\n② 找到图形的所有关键顶点\n③ 将每个顶点按指定方向平移指定格数\n④ 连接新的顶点得到平移后的图形\n技巧：可以用尺子辅助，确保每点移动距离一致'},
+    ],
+    quizzes:[
+        {q:'正方形有几条对称轴？',options:['1条','2条','4条','8条'],answer:2},
+        {q:'下面哪个不是轴对称图形？',options:['圆','正方形','平行四边形','等腰三角形'],answer:2},
+        {q:'平移后，图形的什么发生了变化？',options:['形状','大小','位置','面积'],answer:2},
+        {q:'一个图形向上平移3格，是指将图形的每个点都？',options:['向上移动3厘米','向上移动3格','向下移动3格','向右移动3格'],answer:1},
+        {q:'长方形有几条对称轴？',options:['1条','2条','3条','4条'],answer:1},
+        {q:'等边三角形有（）条对称轴',options:['1','2','3','4'],answer:2},
+    ]
+}
+];
+
+// ==================== 状态管理（增强版） ====================
+let state = {
+    learnedPoints: new Set(),
+    quizHistory: [],
+    totalCorrect: 0,
+    totalAnswered: 0,
+    wrongBook: [],          // 错题本
+    soundEnabled: true,     // 音效开关
+    achievements: [],       // 已获得成就
+    streakBest: 0,          // 最高连击
+};
+
+// 成就定义
+const ACHIEVEMENTS = [
+    { id:'first_quiz', icon:'🌟', name:'初试牛刀', desc:'完成第一次测验', check:(s)=>s.quizHistory.length>=1 },
+    { id:'perfect_1', icon:'💯', name:'满分达人', desc:'单次测验100%正确', check:(s)=>s.quizHistory.some(h=>h.correct===h.total) },
+    { id:'learn_10', icon:'📖', name:'勤奋好学', desc:'学习10个知识点', check:(s)=>s.learnedPoints.size>=10 },
+    { id:'learn_all', icon:'🎓', name:'博学多才', desc:'学习全部知识点', check:(s)=>{let t=0;CHAPTERS.forEach(c=>t+=c.knowledge.length);return s.learnedPoints.size>=t} },
+    { id:'streak_5', icon:'🔥', name:'连击新手', desc:'连续答对5题', check:(s)=>s.streakBest>=5 },
+    { id:'streak_10', icon:'⚡', name:'连击高手', desc:'连续答对10题', check:(s)=>s.streakBest>=10 },
+    { id:'quiz_5', icon:'📝', name:'练习狂人', desc:'完成5次测验', check:(s)=>s.quizHistory.length>=5 },
+    { id:'quiz_10', icon:'🏅', name:'坚持不懈', desc:'完成10次测验', check:(s)=>s.quizHistory.length>=10 },
+    { id:'wrong_master', icon:'💪', name:'知错能改', desc:'从错题本重新做对5道题', check:(s)=>(s.wrongMasteryCount||0)>=5 },
+];
+
+// AudioContext for sounds
+let audioCtx = null;
+
+function getAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    return audioCtx;
+}
+
+function playSound(type) {
+    if (!state.soundEnabled) return;
+    try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (type === 'correct') {
+            osc.frequency.value = 880; osc.type = 'sine';
+            gain.gain.setValueAtTime(.3, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(.01, ctx.currentTime + .2);
+            osc.start(); osc.stop(ctx.currentTime + .2);
+            setTimeout(()=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(o.destination);o.frequency.value=1100;o.type='sine';g.gain.setValueAtTime(.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+.25);o.start();o.stop(ctx.currentTime+.25)},150);
+        } else if (type === 'wrong') {
+            osc.frequency.value = 220; osc.type = 'sawtooth';
+            gain.gain.setValueAtTime(.15, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(.01, ctx.currentTime + .35);
+            osc.start(); osc.stop(ctx.currentTime + .35);
+        } else if (type === 'click') {
+            osc.frequency.value = 600; osc.type = 'sine';
+            gain.gain.setValueAtTime(.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(.01, ctx.currentTime + .05);
+            osc.start(); osc.stop(ctx.currentTime + .05);
+        } else if (type === 'streak') {
+            [0,120,240].forEach((delay,i)=>{
+                setTimeout(()=>{
+                    const o=ctx.createOscillator(),g=ctx.createGain();
+                    o.connect(g);g.connect(o.destination);
+                    o.frequency.value=[523,659,784][i];o.type='sine';
+                    g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+.18);
+                    o.start();o.stop(ctx.currentTime+.18);
+                },delay*80);
+            });
+        } else if (type === 'badge') {
+            [0,100,200,350].forEach((delay,i)=>{
+                setTimeout(()=>{
+                    const o=ctx.createOscillator(),g=ctx.createGain();
+                    o.connect(g);g.connect(o.destination);
+                    o.frequency.value=[660,780,990,1244][i];o.type='sine';
+                    g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+.22);
+                    o.start();o.stop(ctx.currentTime+.22);
+                },delay*90);
+            });
+        }
+    } catch(e){}
+}
+
+function toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+    document.getElementById('sound-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+    saveState();
+}
+
+// 从 localStorage 加载状态
+function loadState() {
+    try {
+        const saved = localStorage.getItem('mathApp_state');
+        if (saved) {
+            const s = JSON.parse(saved);
+            state.learnedPoints = new Set(s.learnedPoints || []);
+            state.quizHistory = s.quizHistory || [];
+            state.totalCorrect = s.totalCorrect || 0;
+            state.totalAnswered = s.totalAnswered || 0;
+            state.wrongBook = s.wrongBook || [];
+            state.soundEnabled = s.soundEnabled !== false;
+            state.achievements = s.achievements || [];
+            state.streakBest = s.streakBest || 0;
+        }
+    } catch(e) {}
+    document.getElementById('sound-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+}
+
+function saveState() {
+    localStorage.setItem('mathApp_state', JSON.stringify({
+        learnedPoints: [...state.learnedPoints],
+        quizHistory: state.quizHistory,
+        totalCorrect: state.totalCorrect,
+        totalAnswered: state.totalAnswered,
+        wrongBook: state.wrongBook,
+        soundEnabled: state.soundEnabled,
+        achievements: state.achievements,
+        streakBest: state.streakBest,
+    }));
+}
+
+function checkAchievements() {
+    ACHIEVEMENTS.forEach(a => {
+        if (!state.achievements.includes(a.id) && a.check(state)) {
+            state.achievements.push(a.id);
+            showBadgePopup(a);
+            playSound('badge');
+        }
+    });
+    saveState();
+}
+
+function showBadgePopup(badge) {
+    const popup = document.createElement('div');
+    popup.className = 'streak-popup';
+    popup.style.cssText = `color:#F59E0B;background:white;padding:20px 30px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.2);display:flex;align-items:center;gap:14px;font-size:1rem`;
+    popup.innerHTML = `<span style="font-size:2.5rem">${badge.icon}</span><div><strong>🎉 获得成就！</strong><br>${badge.name}<br><small style="color:#64748B">${badge.desc}</small></div>`;
+    document.body.appendChild(popup);
+    setTimeout(() => popup.remove(), 2500);
+}
+
+// ==================== 页面切换 ====================
+function showPage(pageName) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageName).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === pageName);
+    });
+    if (pageName === 'home') renderHome();
+    if (pageName === 'review') renderReviewChapters();
+    if (pageName === 'quiz') renderQuizSelect();
+    if (pageName === 'progress') renderProgress();
+    if (pageName === 'wrongbook') renderWrongBook();
+}
+
+// ==================== 渲染首页 ====================
+function renderHome() {
+    const grid = document.getElementById('chapters-grid');
+    grid.innerHTML = CHAPTERS.map(ch => {
+        const learnedCount = ch.knowledge.filter(k => state.learnedPoints.has(`${ch.id}-${k.title}`)).length;
+        const pct = Math.round(learnedCount / ch.knowledge.length * 100);
+        return `
+        <div class="chapter-card" onclick="openChapterModal(${ch.id})">
+            <div class="chapter-top">
+                <div class="chap-icon" style="background:${ch.bgColor}">${ch.icon}</div>
+                <span class="chap-badge ${pct>=100?'done':''}">${pct>=100?'✅ 已完成':`进度 ${pct}%`}</span>
+            </div>
+            <div class="chap-title">${ch.title}</div>
+            <div class="chap-desc">${ch.desc}</div>
+            <div class="chap-progress-wrap">
+                <div class="progress-label"><span>${learnedCount}/${ch.knowledge.length} 知识点</span><span>${pct}%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div class="chap-btns">
+                <button class="btn btn-primary" onclick="event.stopPropagation();startReview(${ch.id})">📖 学习</button>
+                <button class="btn btn-outline" onclick="event.stopPropagation();startQuiz(${ch.id})">🎯 测练</button>
+            </div>
+        </div>`;
+    }).join('');
+    updateStats();
+}
+
+function updateStats() {
+    let totalPoints = 0, learnedTotal = 0;
+    CHAPTERS.forEach(ch => {
+        totalPoints += ch.knowledge.length;
+        ch.knowledge.forEach(k => { if(state.learnedPoints.has(`${ch.id}-${k.title}`)) learnedTotal++; });
+    });
+    document.getElementById('stat-points').textContent = learnedTotal;
+    document.getElementById('stat-quizzes').textContent = state.quizHistory.length;
+    const rate = state.totalAnswered > 0 ? Math.round(state.totalCorrect / state.totalAnswered * 100) : 0;
+    document.getElementById('stat-rate').textContent = rate + '%';
+}
+
+// ==================== 弹窗逻辑 ====================
+let pendingAction = null;
+
+function openChapterModal(chId) {
+    const ch = CHAPTERS.find(c => c.id === chId);
+    document.getElementById('modal-title').textContent = ch.title + ' — 选择操作';
+    document.getElementById('modal-options').innerHTML = `
+        <button class="mode-btn" onclick="closeModal();startReview(${ch.id})"><strong>📖 开始复习</strong><span>闪卡模式学习所有${ch.knowledge.length}个知识点</span></button>
+        <button class="mode-btn" onclick="closeModal();startQuiz(${ch.id})"><strong>🎯 单元测练</strong><span>挑战${ch.quizzes.length}道测验题</span></button>
+        <button class="mode-btn" onclick="closeModal()"><strong>👀 浏览知识</strong><span>查看本单元所有知识点列表</span></button>
+    `;
+    document.getElementById('modal-overlay').classList.add('show');
+}
+
+function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('show');
+}
+
+// ==================== 复习模块（闪卡） ====================
+let currentFcIndex = 0;
+let currentChapterId = null;
+
+function renderReviewChapters() {
+    const grid = document.getElementById('review-chapters');
+    grid.innerHTML = CHAPTERS.map(ch => `
+        <div class="chapter-card" onclick="startReview(${ch.id})">
+            <div class="chapter-top">
+                <div class="chap-icon" style="background:${ch.bgColor}">${ch.icon}</div>
+            </div>
+            <div class="chap-title">${ch.title}</div>
+            <div class="chap-desc">${ch.knowledge.length} 个知识点 | ${ch.quizzes.length} 道练习题</div>
+        </div>
+    `).join('');
+}
+
+function startReview(chId) {
+    currentChapterId = chId;
+    currentFcIndex = 0;
+    const ch = CHAPTERS.find(c => c.id === chId);
+    document.getElementById('fc-chapter-name').textContent = ch.icon + ' ' + ch.title;
+    document.getElementById('review-chapters').style.display = 'none';
+    document.getElementById('flashcard-area').style.display = 'block';
+    renderFlashcard();
+}
+
+function exitFlashcards() {
+    document.getElementById('flashcard-area').style.display = 'none';
+    document.getElementById('review-chapters').style.display = '';
+    currentChapterId = null;
+    // 标记已学习
+    saveState(); updateStats();
+}
+
+function renderFlashcard() {
+    const ch = CHAPTERS.find(c => c.id === currentChapterId);
+    const k = ch.knowledge[currentFcIndex];
+    document.getElementById('fc-front-text').textContent = k.title;
+    document.getElementById('fc-back-text').innerHTML = k.content.replace(/\n/g,'<br>');
+    document.getElementById('fc-counter').textContent = `第 ${currentFcIndex + 1} 张 / 共 ${ch.knowledge.length} 张`;
+    
+    // 标记为已学习
+    state.learnedPoints.add(`${currentChapterId}-${k.title}`);
+    saveState();
+
+    // 重置翻转
+    document.getElementById('flashcard').classList.remove('flipped');
+
+    // 渲染圆点导航
+    const dotsHtml = ch.knowledge.map((_, i) => 
+        `<div class="fc-dot${i === currentFcIndex ? ' active' : ''}" onclick="jumpToCard(${i})"></div>`
+    ).join('');
+    document.getElementById('fc-dots').innerHTML = dotsHtml;
+}
+
+function flipCard() {
+    document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function prevCard() {
+    if (currentFcIndex > 0) { currentFcIndex--; renderFlashcard(); }
+}
+
+function nextCard() {
+    const ch = CHAPTERS.find(c => c.id === currentChapterId);
+    if (currentFcIndex < ch.knowledge.length - 1) { currentFcIndex++; renderFlashcard(); }
+}
+
+function jumpToCard(idx) {
+    currentFcIndex = idx;
+    renderFlashcard();
+}
+
+// ==================== 测验模块（增强版：错题/连击/计时） ====================
+let quizQuestions = [];
+let quizCurrentIdx = 0;
+let quizCorrect = 0;
+let quizChapterId = null;
+let quizAnswered = false;
+let quizStreak = 0;           // 当前连击
+let quizTimerInterval = null;   // 计时器
+let quizTimeLeft = 0;          // 剩余秒数
+let quizTimedMode = false;     // 是否计时模式
+
+function renderQuizSelect() {
+    const grid = document.getElementById('quiz-mode-cards');
+    let html = CHAPTERS.map(ch => `
+        <div class="chapter-card" onclick="startQuiz(${ch.id})">
+            <div class="chapter-top"><div class="chap-icon" style="background:${ch.bgColor}">${ch.icon}</div><span class="chap-badge">${ch.quizzes.length} 题</span></div>
+            <div class="chap-title">${ch.title} 测练</div><div class="chap-desc">测试你对本单元知识的掌握程度</div>
+        </div>
+    `).join('');
+    
+    html += `
+        <div class="chapter-card" onclick="startMixedQuiz()">
+            <div class="chapter-top"><div class="chap-icon" style="background:#FEF3C7">🏆</div><span class="chap-badge">综合</span></div>
+            <div class="chap-title">🏆 综合大闯关</div><div class="chap-desc">随机抽取所有单元题目（15题）</div>
+        </div>`;
+        
+    html += `
+        <div class="chapter-card" onclick="showTimedModeModal()">
+            <div class="chapter-top"><div class="chap-icon" style="background:#FEE2E2">⏱️</div><span class="chap-badge">挑战</span></div>
+            <div class="chap-title">⏱️ 计时挑战赛</div><div class="chap-desc">限时答题，考验你的反应速度和准确率！</div>
+        </div>`;
+
+    grid.innerHTML = html;
+}
+
+function showTimedModeModal() {
+    document.getElementById('modal-title').textContent = '⏱️ 选择计时难度';
+    document.getElementById('modal-options').innerHTML = `
+        <button class="mode-btn" onclick="closeModal();startTimedQuiz(30)"><strong>🟢 简单模式 · 30秒/题</strong><span>适合初学者，每题有充足思考时间</span></button>
+        <button class="mode-btn" onclick="closeModal();startTimedQuiz(15)"><strong>🟡 困难模式 · 15秒/题</strong><span>中等速度，需要快速反应</span></button>
+        <button class="mode-btn" onclick="closeModal();startTimedQuiz(8)"><strong>🔴 地狱模式 · 8秒/题</strong><span>极限挑战！考验真正的数学高手</span></button>
+    `;
+    document.getElementById('modal-overlay').classList.add('show');
+}
+
+function startTimedQuiz(secondsPerQuestion) { quizTimedMode=true; quizTimeLeft=secondsPerQuestion; startMixedQuiz(); }
+
+function startQuiz(chId) {
+    quizChapterId = chId; quizTimedMode=false;
+    const ch = CHAPTERS.find(c => c.id === chId);
+    quizQuestions = [...ch.quizzes]; shuffleArray(quizQuestions);
+    quizCurrentIdx=0; quizCorrect=0; quizStreak=0; quizAnswered=false;
+    document.getElementById('quiz-select').style.display='none';
+    document.getElementById('quiz-result').style.display='none';
+    document.getElementById('quiz-panel').style.display='block'; renderQuestion();
+}
+
+function startMixedQuiz() {
+    quizChapterId = null; quizTimedMode = !!quizTimedMode;
+    if(!quizTimedMode){quizQuestions=[];CHAPTERS.forEach(ch=>{ch.quizzes.forEach(q=>quizQuestions.push({...q,sourceUnit:ch.title}));});shuffleArray(quizQuestions);quizQuestions=quizQuestions.slice(0,15);}
+    quizQuestions = quizQuestions.slice(0, 15); // 综合测验15题
+    quizCurrentIdx = 0;
+    quizCorrect = 0;
+    quizAnswered = false;
+    document.getElementById('quiz-select').style.display = 'none';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-panel').style.display = 'block';
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const q = quizQuestions[quizCurrentIdx];
+    
+    // 计时器处理
+    if (quizTimerInterval) clearInterval(quizTimerInterval);
+    if (quizTimedMode && quizCurrentIdx < quizQuestions.length) {
+        let timeLeft = quizTimeLeft;
+        // 插入计时器HTML（如果还没有）
+        const qCard = document.querySelector('.question-card');
+        const timerBar = document.getElementById('timer-bar-area');
+        if (!timerBar) {
+            const tb = document.createElement('div');
+            tb.id = 'timer-bar-area';
+            tb.className = 'timer-bar';
+            tb.innerHTML = `<span class="timer-icon">⏱️</span><span class="timer-text" id="timer-display">${timeLeft}s</span><div class="timer-progress-bg"><div class="timer-progress-fill" id="timer-fill" style="width:100%"></div></div>`;
+            qCard.insertBefore(tb, qCard.firstChild);
+        }
+        document.getElementById('timer-display').textContent = timeLeft + 's';
+        document.getElementById('timer-fill').style.width = '100%';
+        qCard.classList.remove('timer-danger');
+        
+        quizTimerInterval = setInterval(() => {
+            timeLeft--;
+            if (document.getElementById('timer-display')) {
+                document.getElementById('timer-display').textContent = timeLeft + 's';
+                document.getElementById('timer-fill').style.width = (timeLeft/quizTimeLeft*100) + '%';
+            }
+            if (timeLeft <= 5) {
+                qCard.classList.add('timer-danger');
+                if(timeLeft<=0){clearInterval(quizTimerInterval);if(!quizAnswered)autoWrongAnswer();}
+            }
+        }, 1000);
+    } else {
+        const timerArea = document.getElementById('timer-bar-area');
+        if (timerArea) timerArea.remove();
+    }
+
+    document.getElementById('q-number').textContent = `第 ${quizCurrentIdx + 1} 题` + (quizStreak>3 ? ` 🔥${quizStreak}连击!` : '');
+    document.getElementById('q-text').textContent = q.q || q.question;
+    const letters = ['A','B','C','D'];
+    document.getElementById('options-grid').innerHTML = (q.options || []).map((opt, i) =>
+        `<button class="option-btn" onclick="playSound('click');selectOption(${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${opt}</span>
+        </button>`
+    ).join('');
+    document.getElementById('quiz-progress-text').textContent = `${quizCurrentIdx + 1} / ${quizQuestions.length}` + (quizTimedMode ? ' ⏱' : '');
+    document.getElementById('quiz-progress-bar').style.width = ((quizCurrentIdx + 1) / quizQuestions.length * 100) + '%';
+    document.getElementById('quiz-feedback').className = 'quiz-feedback';
+    document.getElementById('btn-next-q').disabled = true;
+    quizAnswered = false;
+}
+
+// 超时自动答错
+function autoWrongAnswer() { quizAnswered=true; quizStreak=0; const q=quizQuestions[quizCurrentIdx]; const buttons=document.querySelectorAll('.option-btn'); buttons[q.answer??q.correctIndex].classList.add('correct'); state.totalAnswered++; saveState(); addToWrongBook(q); const fb=document.getElementById('quiz-feedback'); fb.textContent='⏰ 时间到！正确答案：'+['A','B','C','D'][q.answer??q.correctIndex]; fb.className='quiz-feedback show wrong'; playSound('wrong'); document.getElementById('btn-next-q').disabled=false; }
+
+function selectOption(idx) {
+    if (quizAnswered) return;
+    if (quizTimerInterval) clearInterval(quizTimerInterval);
+    quizAnswered = true;
+    const q = quizQuestions[quizCurrentIdx];
+    const buttons = document.querySelectorAll('.option-btn');
+    const isCorrect = idx === (q.answer ?? q.correctIndex);
+
+    buttons[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) { buttons[q.answer ?? q.correctIndex].classList.add('correct'); }
+
+    // 更新全局统计
+    state.totalAnswered++;
+    
+    // 连击系统 & 错题本
+    if (isCorrect) {
+        quizCorrect++;
+        state.totalCorrect++;
+        quizStreak++;
+        if (quizStreak > state.streakBest) { state.streakBest = quizStreak; }
+        playSound('correct');
+        // 连击提示
+        if (quizStreak >= 3 && quizStreak % 3 === 0) {
+            showStreakPopup(quizStreak); playSound('streak');
+        }
+    } else {
+        quizStreak = 0;
+        addToWrongBook(q);
+        playSound('wrong');
+    }
+    saveState();
+
+    // 显示反馈（含连击信息）
+    const fb = document.getElementById('quiz-feedback');
+    let msg = isCorrect ? '✅ 回答正确！' : `❌ 答错了。正确答案是：${['A','B','C','D'][q.answer ?? q.correctIndex]}`;
+    if (isCorrect && quizStreak >= 2) msg += ` 🔥 连续答对${quizStreak}题！`;
+    fb.textContent = msg;
+    fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+
+    document.getElementById('btn-next-q').disabled = false;
+    document.getElementById('btn-next-q').textContent = 
+        quizCurrentIdx >= quizQuestions.length - 1 ? '查看结果 📊' : '下一题 ➡️';
+}
+
+function showStreakPopup(n) {
+    const p=document.createElement('div');p.className='streak-popup';p.innerHTML=`🔥 ${n}连击！`;document.body.appendChild(p);
+    setTimeout(()=>p.remove(),800);
+}
+
+// 错题本：添加错题
+function addToWrongBook(q) {
+    // 避免重复添加完全相同的题目
+    const exists = state.wrongBook.some(w => 
+        (w.q || w.question) === (q.q || q.question) && 
+        w.options.join(',') === q.options.join(',')
+    );
+    if (!exists) { state.wrongBook.push({...q}); saveState(); }
+}
+
+function nextQuestion() {
+    quizCurrentIdx++;
+    if (quizCurrentIdx >= quizQuestions.length) {
+        showQuizResult();
+    } else {
+        renderQuestion();
+    }
+}
+
+function showQuizResult() {
+    if (quizTimerInterval) clearInterval(quizTimerInterval);
+    quizTimedMode = false;
+    document.getElementById('quiz-panel').style.display = 'none';
+    document.getElementById('quiz-result').style.display = 'block';
+
+    const total = quizQuestions.length;
+    const wrong = total - quizCorrect;
+    const rate = Math.round(quizCorrect / total * 100);
+
+    // 保存测验记录
+    state.quizHistory.push({ date: new Date().toLocaleDateString(), correct: quizCorrect, total, unit: quizChapterId ? CHAPTERS.find(c=>c.id===quizChapterId).title : '综合', streak: state.streakBest });
+    saveState();
+
+    document.getElementById('result-score').textContent = rate + '分';
+    document.getElementById('res-total').textContent = total;
+    document.getElementById('res-correct').textContent = quizCorrect;
+    document.getElementById('res-wrong').textContent = wrong;
+    document.getElementById('res-rate').textContent = rate + '%';
+
+    if (rate >= 90) {
+        document.getElementById('result-icon').textContent = '🏆';
+        document.getElementById('result-msg').textContent = '太优秀了！你是数学天才！' + (wrong===0?' 完美零失误！':'');
+    } else if (rate >= 70) {
+        document.getElementById('result-icon').textContent = '🎉';
+        document.getElementById('result-msg').textContent = `做得不错！最高连击 ${state.streakBest} 题`;
+    } else if (rate >= 60) {
+        document.getElementById('result-icon').textContent = '💪';
+        document.getElementById('result-msg').textContent = '及格了！再多练习会更好！';
+    } else {
+        document.getElementById('result-icon').textContent = '📚';
+        document.getElementById('result-msg').textContent = `需要加油哦！有${state.wrongBook.length}道错题等你攻克 → 📒错题本`;
+    }
+
+    updateStats();
+}
+
+function retryQuiz() {
+    if (quizTimerInterval) clearInterval(quizTimerInterval);
+    quizTimedMode=false;
+    document.getElementById('quiz-result').style.display='none';
+    document.getElementById('quiz-select').style.display='block';
+    if (quizChapterId !== null) startQuiz(quizChapterId);
+    else startMixedQuiz();
+}
+
+// ==================== 进度页面 ====================
+function renderProgress() {
+    let totalK = 0, learnedK = 0;
+    const chapterRows = CHAPTERS.map(ch => {
+        const lc = ch.knowledge.filter(k => state.learnedPoints.has(`${ch.id}-${k.title}`)).length;
+        totalK += ch.knowledge.length; learnedK += lc;
+        const pct = Math.round(lc / ch.knowledge.length * 100);
+        return `<div class="chapter-card" style="cursor:default"><div class="chapter-top"><div class="chap-icon" style="background:${ch.bgColor}">${ch.icon}</div><span class="chap-badge ${pct>=100?'done':''}">${pct}%</span></div><div class="chap-title">${ch.title}</div><div class="chap-desc">${lc}/${ch.knowledge.length} 个知识点已完成</div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+    }).join('');
+
+    const overallPct = totalK > 0 ? Math.round(learnedK / totalK * 100) : 0;
+    const ratePct = state.totalAnswered > 0 ? Math.round(state.totalCorrect / state.totalAnswered * 100) : 0;
+
+    // 成就徽章
+    checkAchievements();
+    const badgesHtml = ACHIEVEMENTS.map(a => {
+        const unlocked = state.achievements.includes(a.id);
+        return `<div class="badge-card ${unlocked?'badge-glow':'locked'}">
+            <span class="badge-icon">${a.icon}</span>
+            <div class="badge-name">${a.name}</div>
+            <div class="badge-desc">${a.desc}</div>${unlocked?`<div class="badge-date">✅ 已解锁</div>`:'<div class="badge-desc">🔒 未解锁</div>'}
+        </div>`;
+    }).join('');
+
+    const historyRows = state.quizHistory.slice(-10).reverse().map(h =>
+        `<div class="result-detail-item"><span>${h.date} · ${h.unit}${h.streak?' 🔥'+h.streak:''}</span><strong>${h.correct}/${h.total} (${Math.round(h.correct/h.total*100)}%)</strong></div>`
+    ).join('');
+
+    document.getElementById('progress-content').innerHTML = `
+        <div class="stats-row mb-2">
+            <div class="stat-card"><div class="stat-num c1">${overallPct}%</div><div class="stat-label">总学习进度</div></div>
+            <div class="stat-card"><div class="stat-num c2">${learnedK}/${totalK}</div><div class="stat-label">知识点掌握</div></div>
+            <div class="stat-card"><div class="stat-num c3">${state.quizHistory.length}</div><div class="stat-label">累计测验次数</div></div>
+            <div class="stat-card"><div class="stat-num c4">${state.streakBest || 0}</div><div class="stat-label">最高连击</div></div>
+        </div>
+        <h2 class="section-header">🏅 成就徽章 (${state.achievements.length}/${ACHIEVEMENTS.length})</h2>
+        <div class="achievement-grid mb-2">${badgesHtml}</div>
+        <h2 class="section-header">📖 各单元详情</h2>
+        <div class="chapters-grid mb-2">${chapterRows}</div>
+        <h2 class="section-header">📝 最近测验记录</h2>
+        <div class="result-details">${historyRows||'<div class="result-detail-item"><span>暂无测验记录</span></div>'}</div>`;
+}
+
+// ==================== 错题本功能 ====================
+function renderWrongBook() {
+    const container = document.getElementById('wrongbook-content');
+    document.getElementById('wrong-count-tip').textContent = `共 ${state.wrongBook.length} 道错题 | 针对性复习，消灭薄弱点！`;
+    
+    if (state.wrongBook.length === 0) {
+        container.innerHTML = '<div class="empty-tip">🎉 太棒了！错题本是空的！继续保持！</div>';
+        return;
+    }
+
+    container.innerHTML = state.wrongBook.map((w, i) => `
+        <div class="wrongbook-item">
+            <div class="wrongbook-q">❌ 第${i+1}题：${w.q || w.question}</div>
+            <div class="wrongbook-ans">你的选择可能不对，正确答案：<span>['A','B','C','D'][w.answer??w.correctIndex].${w.options[w.answer??w.correctIndex]}</span> · 选项：${(w.options||[]).map((o,j)=>j===(w.answer??w.correctIndex)?`<strong>${o}</strong>`:o).join(' / ')}</div>
+        </div>`).join('');
+}
+
+function clearWrongBook() { if(confirm('确定清空所有错题吗？')){state.wrongBook=[];saveState();renderWrongBook();updateStats();} }
+
+function retryWrongQuiz() {
+    if (state.wrongBook.length === 0) { alert('错题本为空，先去做些练习吧！'); return; }
+    quizQuestions = [...state.wrongBook]; shuffleArray(quizQuestions);
+    quizCurrentIdx=0; quizCorrect=0; quizStreak=0; quizChapterId=null;
+    quizTimedMode=false; showPage('quiz');
+    document.getElementById('quiz-select').style.display='none';
+    document.getElementById('quiz-result').style.display='none';
+    document.getElementById('quiz-panel').style.display='block';
+    renderQuestion();
+}
+
+// ==================== 工具函数 ====================
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+
+// ==================== 初始化 ====================
+loadState();
+renderHome();
+
+// Tab 导航点击
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => showPage(btn.dataset.page));
+});
+</script>
+</body>
+</html>
